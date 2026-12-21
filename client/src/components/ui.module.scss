@@ -1,0 +1,30 @@
+.button { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 42px; padding: 9px 16px; border-radius: 9px; border: 1px solid transparent; font-weight: 650; cursor: pointer; white-space: nowrap; }
+.primary { background: #d7ed9f; color: #233316; &:hover { background: #c9e585; } }
+.secondary { background: white; color: var(--ink); border-color: var(--line); &:hover { background: var(--background); } }
+.danger { background: #a12735; color: white; &:hover { background: #861d29; } }
+.button:disabled { opacity: .56; cursor: not-allowed; }
+.field { display: grid; align-content: start; gap: 7px; min-width: 0; font-size: .88rem; font-weight: 650;
+  input, textarea, select { width: 100%; padding: 10px 12px; min-height: 42px; background: white; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; font: inherit; font-weight: 450; }
+  input[type='color'] { padding: 5px 8px; max-width: 100px; }
+  textarea { resize: vertical; min-height: 86px; }
+  [aria-invalid='true'] { border-color: #b43948; }
+}
+.fieldError { color: #9c2635; font-weight: 550; }
+.loader, .error { display: flex; align-items: center; gap: 9px; margin: 0; }
+.loader { color: var(--muted); padding: 12px 0; }
+.error { background: #fff0ef; border-radius: 8px; color: #8c2431; padding: 10px 12px; flex-wrap: wrap; }
+.spin { animation: spin .85s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+.empty { text-align: center; padding: 32px 16px; color: var(--muted); }
+.dialog { border: 1px solid var(--line); border-radius: 16px; padding: 24px; width: min(460px, calc(100% - 32px)); color: var(--ink); box-shadow: 0 16px 70px #171e2730; }
+.dialog::backdrop { background: #14201bb0; }
+.dialogTitle { display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  button { background: none; border: 0; cursor: pointer; color: var(--muted); }
+}
+.tableWrap { overflow: auto; }
+.tableWrap table { width: 100%; border-collapse: collapse; text-align: left; }
+.tableWrap th, .tableWrap td { padding: 12px; border-bottom: 1px solid var(--line); }
+.tableWrap th { white-space: nowrap; color: var(--muted); font-size: .8rem; }
+.tableWrap td { overflow-wrap: anywhere; }
+.pagination { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding-top: 16px; color: var(--muted); font-size: .88rem; }
