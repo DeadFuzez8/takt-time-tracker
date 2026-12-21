@@ -5,7 +5,7 @@ services:
     plan: free
     region: frankfurt
     healthCheckPath: /api/health
-    dockerCommand: sh -c 'npm run db:migrate && exec node dist/index.js'
+    dockerCommand: npm run start:deploy
     envVars:
       - key: TRUST_PROXY
         value: "1"
